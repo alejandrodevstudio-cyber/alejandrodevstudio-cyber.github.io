@@ -47,3 +47,11 @@ class SiteTests(unittest.TestCase):
                 asset = ROOT / "assets" / f"{name}-preview.webp"
                 self.assertLess(asset.stat().st_size, 150_000)
                 self.assertEqual(asset.read_bytes()[8:12], b"WEBP")
+
+    def test_cv_downloads(self):
+        for p, lang in zip(self.pages(), ("EN", "ES")):
+            filename = f"Alejandro_Mengual_CV_{lang}_2026.pdf"
+            href = ("../" if lang == "ES" else "") + "assets/cv/" + filename
+            self.assertEqual(p.links.count(href), 2)
+            self.assertEqual(sum(x.endswith(".pdf") for x in p.links), 2)
+            self.assertEqual((ROOT / "assets/cv" / filename).read_bytes()[:5], b"%PDF-")

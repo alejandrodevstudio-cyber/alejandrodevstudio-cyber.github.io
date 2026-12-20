@@ -16,7 +16,7 @@ Open http://127.0.0.1:8000/ and http://127.0.0.1:8000/es/. No runtime dependenci
 python -m unittest discover -s tests -v
 ```
 
-CI checks local HTML references and project links; remote availability and browser accessibility require separate verification. Featured application previews use actual screenshots, optimized locally as WebP. Number Challenge shows session configuration. CV downloads are intentionally omitted until final documents are available.
+CI checks local HTML references and project links; remote availability and browser accessibility require separate verification. Featured application previews use actual screenshots, optimized locally as WebP. Number Challenge shows session configuration. Both language versions include downloadable PDF CVs in `assets/cv/`, linked from the hero and contact sections. These public PDFs retain the owner-approved contact phone number.
 
 ## Deployment
 
